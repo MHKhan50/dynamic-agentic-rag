@@ -17,6 +17,8 @@ Everything is synthetic. Each episode is an 8-step workflow where retrieved evid
 | evidence_gated_recovery | 57.4% | 8.0 | 2.34 | 0.55 |
 | refresh_every_step | 82.8% | 2.5 | 8.00 | 5.94 |
 
+![Error-free episodes and retrievals by policy](figures/policies.png)
+
 - Checking the evidence beat checking the confidence score: 7.6 points more clean episodes (paired 95% interval 6.6 to 8.7) with 1.29 fewer retrievals per episode.
 - Re-retrieving every step was still the most accurate by a wide margin, at 3.4 times the retrievals of the gated policy. If retrieval is cheap, just refresh.
 - The gated policy's lead depends on how good its checks are. With freshness recall at 0.8 it wins; at 0.7 it ties confidence refresh (48.9% against 49.7%); at 0.6 it loses (41.7%).
