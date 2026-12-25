@@ -1,6 +1,7 @@
 # Dynamic Agentic RAG Reliability Benchmark (DAR-RB)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24167525.svg)](https://doi.org/10.5281/zenodo.24167525)
+[![tests](https://github.com/MHKhan50/dynamic-agentic-rag/actions/workflows/tests.yml/badge.svg)](https://github.com/MHKhan50/dynamic-agentic-rag/actions/workflows/tests.yml)
 
 An agent that retrieves, reasons and passes its result to the next step can carry one stale or contradicted fact all the way to the end. This simulator asks a narrow question: if you can only afford to re-retrieve sometimes, when should you do it?
 
