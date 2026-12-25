@@ -33,7 +33,7 @@ def run_experiment(episodes_per_seed, seeds, out_dir):
             "recoveries_per_episode": round(sum(r["recoveries"] for r in rows) / n, 6),
             "unnecessary_refreshes_per_episode": round(sum(r["unnecessary_refreshes"] for r in rows) / n, 6),
         }
-    payload = {"benchmark": "DAR-RB", "version": "0.2.0", "episodes_per_seed": episodes_per_seed,
+    payload = {"benchmark": "DAR-RB", "version": "0.3.0", "episodes_per_seed": episodes_per_seed,
                "seeds": list(seeds), "policies": list(POLICIES),
                "warning": "Synthetic simulator outputs only; not real-world performance claims.",
                "results": summary}

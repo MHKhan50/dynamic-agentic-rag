@@ -52,6 +52,6 @@
     71,
     101
   ],
-  "version": "0.2.0",
+  "version": "0.3.0",
   "warning": "Synthetic simulator outputs only; not real-world performance claims."
 }

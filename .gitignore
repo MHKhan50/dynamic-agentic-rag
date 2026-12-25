@@ -4,3 +4,4 @@ __pycache__/
 results_*/
 .venv/
 results/step_traces.csv
+data/

@@ -42,8 +42,13 @@ def world_draws(ep, step):
     return [rng.random() for _ in range(9)]
 
 
-def run_episode(ep, policy, rng=None):
-    """`rng` is accepted for backward compatibility and ignored; draws come from world_draws."""
+def run_episode(ep, policy, rng=None, freshness=None):
+    """`rng` is accepted for backward compatibility and ignored; draws come from world_draws.
+
+    ``freshness`` = (recall, false-alarm rate) of the freshness check; defaults to the module constants. The
+    freshness study plugs in operating points measured on real questions.
+    """
+    fr_recall, fr_alarm = freshness or (FRESHNESS_RECALL, FRESHNESS_FALSE_ALARM)
     if policy not in POLICIES:
         raise ValueError(f"Unknown policy: {policy}")
     carried_error = False
@@ -56,7 +61,7 @@ def run_episode(ep, policy, rng=None):
         bad = stale or contradiction
         # bad evidence often still looks confident, good evidence sometimes does not
         confidence = 0.40 + 0.50 * u[2] if bad else 0.60 + 0.40 * u[2]
-        flagged_stale = u[3] < (FRESHNESS_RECALL if stale else FRESHNESS_FALSE_ALARM)
+        flagged_stale = u[3] < (fr_recall if stale else fr_alarm)
         flagged_conflict = u[4] < (CROSSCHECK_RECALL if contradiction else CROSSCHECK_FALSE_ALARM)
         flagged_carried = carried_error and u[5] < CONSISTENCY_RECALL
 
