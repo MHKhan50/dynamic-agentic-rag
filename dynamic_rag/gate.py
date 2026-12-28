@@ -29,7 +29,7 @@ class Gate:
 
         vec = TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True)
         X = vec.fit_transform([x["q"] for x in train])
-        m = LogisticRegression(C=4.0, max_iter=3000, class_weight="balanced").fit(X, [x["y"] for x in train])
+        m = LogisticRegression(C=4.0, solver="liblinear", class_weight="balanced").fit(X, [x["y"] for x in train])
         p = m.predict_proba(vec.transform([x["q"] for x in dev]))[:, 1]
         neg = sorted((s for s, x in zip(p, dev) if not x["y"]), reverse=True)
         thr = float(neg[max(0, int(false_alarm * len(neg)) - 1)]) if neg else 0.5
