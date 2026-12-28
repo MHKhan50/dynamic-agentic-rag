@@ -27,6 +27,26 @@ The v0.2 result rests on an assumed freshness check that catches 80% of stale ev
 - **More false alarms are worth it here.** At 20% false alarms the gate reaches 63.9% clean episodes. It still uses fewer retrievals than confidence refresh (3.19 against 3.63).
 - The SituatedQA label says whether a question *can* go stale, not whether a given retrieved passage *is* stale. It measures the first half of a freshness check (recognising time-sensitive questions). A real check also compares timestamps.
 
+## Use it: a freshness gate for your agent
+
+```bash
+python -m dynamic_rag.gate train --out gate.joblib --false-alarm 0.20
+python -m dynamic_rag.gate check --model gate.joblib "Who is the prime minister of the UK?" "What is the capital of Peru?"
+```
+
+```python
+from dynamic_rag.gate import Gate
+gate = Gate.load("gate.joblib")
+if gate.needs_refresh(question):
+    docs = retrieve(question)   # fresh retrieval before answering
+```
+
+The detector the study recommends: trained TF-IDF + logistic regression on SituatedQA, with the threshold set on
+the dev split for the false-alarm rate you choose (default 20%, the setting with the most clean episodes above; the
+keyword rule is not offered because it made the gated policy worse than no gate). A "refresh" means retrieve
+again before answering, not that the stored answer is wrong. Limits: trained on SituatedQA's English questions;
+domain-specific time words (for example "this quarter's figures") may need your own labelled examples.
+
 ## Simulator results (v0.2.0)
 
 5 seeds × 2,000 episodes; all four policies face the same evidence at every step.
